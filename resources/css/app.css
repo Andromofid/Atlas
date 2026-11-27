@@ -1,11 +1,34 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/playfair-display";
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    /* Fonts */
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Playfair Display Variable", ui-serif, Georgia, serif;
+
+    /* Brand colors (Option 1: Terracotta & Sand) */
+    --color-sand: #fbf6ee; /* page background */
+    --color-sand-dark: #f1e7d6; /* cards, borders, sections */
+    --color-terracotta: #c2562b; /* primary */
+    --color-terracotta-dark: #a8431f; /* hover, small text on light bg */
+    --color-saffron: #e3a84a; /* accent */
+    --color-ink: #2b1d14; /* main text */
+    --color-ink-soft: #6b5848; /* secondary text */
+}
+
+@layer base {
+    body {
+        @apply bg-sand text-ink font-sans antialiased;
+    }
+    h1,
+    h2,
+    h3 {
+        @apply font-display;
+    }
 }
