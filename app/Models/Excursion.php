@@ -40,4 +40,9 @@ class Excursion extends Model
             ? $this->price_mad * $passengers
             : $this->price_mad;
     }
+    public function description(?string $locale = null): string
+    {
+        $locale ??= app()->getLocale();
+        return $this->description[$locale] ?? $this->description['en'] ?? '';
+    }
 }

@@ -3,13 +3,23 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Booking extends Model
 {
     protected $fillable = [
-        'excursion_id', 'customer_name', 'customer_email', 'customer_phone',
-        'locale', 'service_date', 'passengers', 'pickup_location', 'notes',
-        'total_mad', 'status', 'admin_notes',
+        'excursion_id',
+        'customer_name',
+        'customer_email',
+        'customer_phone',
+        'locale',
+        'service_date',
+        'passengers',
+        'pickup_location',
+        'notes',
+        'total_mad',
+        'status',
+        'admin_notes',
     ];
 
     protected $casts = ['service_date' => 'date'];
@@ -23,5 +33,8 @@ class Booking extends Model
             $b->total_mad = $b->excursion->priceFor($b->passengers);
         });
     }
-    public function excursion() { return $this->belongsTo(Excursion::class); }
+    public function excursion()
+    {
+        return $this->belongsTo(Excursion::class);
+    }
 }
