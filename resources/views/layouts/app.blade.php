@@ -19,10 +19,24 @@
     {{-- Alpine.js for interactivity --}}
 
     {{-- floating WhatsApp button: replace the number --}}
-    <a href="https://wa.me/212600000000" target="_blank" rel="noopener"
-        class="fixed bottom-4 right-4 z-50 rounded-full bg-terracotta px-5 py-3 font-semibold text-white shadow-lg hover:bg-terracotta-dark">
-        WhatsApp
-    </a>
+    <div x-data="{ show: true }"
+        x-init="
+        const hero = document.getElementById('hero');
+        if (hero) {
+            show = false;
+            new IntersectionObserver(([entry]) => show = !entry.isIntersecting).observe(hero);
+        }
+     ">
+        <a x-show="show" x-cloak
+            x-transition.opacity.duration.300ms
+            href="https://wa.me/{{ config('atlas.whatsapp') }}" target="_blank" rel="noopener"
+            id="sticky_whatsapp"
+            aria-label="WhatsApp"
+            class="fixed bottom-4 right-4 z-50 rounded-full bg-terracotta px-5 py-3 font-semibold text-white shadow-lg hover:bg-terracotta-dark">
+            WhatsApp
+        </a>
+    </div>
+
 </body>
 
 </html>

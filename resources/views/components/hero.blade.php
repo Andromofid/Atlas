@@ -1,10 +1,10 @@
  @props(['excursions'])
 
- <section class="relative isolate overflow-hidden bg-ink"
+ <section id="hero"  class="relative isolate overflow-hidden bg-ink"
      style="background-image:
                   linear-gradient(90deg, rgba(43,29,20,.78) 0%, rgba(43,29,20,.40) 60%, rgba(43,29,20,.25) 100%),
                   url('{{ asset('images/hero.png') }}');
-                background-size: cover; background-position: end;">
+                background-size: cover; background-position: center;">
 
      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:py-20 lg:grid-cols-2 lg:py-28">
 
