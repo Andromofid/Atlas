@@ -11,10 +11,10 @@
          {{-- Left: text --}}
          <div class="text-white">
              <h1 class="text-4xl font-bold leading-tight sm:text-5xl">
-                 {{ __('Discover the Atlas, the desert and the valleys around Marrakech') }}
+                 {{ __('Discover the Atlas, the desert, the valleys around Marrakech') }}
              </h1>
              <p class="mt-4 max-w-lg text-lg text-white/90">
-                 {{ __('Private day trips with local drivers. Pickup from your hotel or riad.') }}
+                 {{ __('Private day trips with local drivers.') }}
              </p>
 
              <ul class="mt-6 flex flex-wrap gap-2 text-sm font-medium">
