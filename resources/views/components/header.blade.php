@@ -9,7 +9,7 @@ $switch = fn (string $code) => url('/' . $code . ($path ? '/' . $path : '')) . (
     class="sticky top-0 z-40 border-b border-sand-dark bg-sand/90 backdrop-blur">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
 
-        <a href="{{ route('home') }}" class="font-display text-2xl font-bold text-terracotta">Atlas</a>
+        <a href="{{ route('home') }}" class="font-display text-2xl font-bold text-terracotta">Sabah</a>
 
         {{-- Desktop nav --}}
         <nav class="hidden items-center gap-8 text-sm font-medium md:flex" aria-label="{{ __('Main') }}">

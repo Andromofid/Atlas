@@ -13,5 +13,4 @@ class HomeController extends Controller
             'excursions' => Excursion::where('is_active', true)->get(),
         ]);
     }
-
 }
