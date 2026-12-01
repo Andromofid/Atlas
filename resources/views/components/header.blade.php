@@ -15,6 +15,7 @@ $switch = fn (string $code) => url('/' . $code . ($path ? '/' . $path : '')) . (
         <nav class="hidden items-center gap-8 text-sm font-medium md:flex" aria-label="{{ __('Main') }}">
             <a href="{{ route('home') }}#excursions" class="hover:text-terracotta">{{ __('Excursions') }}</a>
             <a href="{{ route('home') }}#why-us" class="hover:text-terracotta">{{ __('Why us') }}</a>
+            <a href="{{ route('contact') }}" class="hover:text-terracotta">{{ __('Contact') }}</a>
         </nav>
 
         <div class="flex items-center gap-4">
@@ -52,6 +53,7 @@ $switch = fn (string $code) => url('/' . $code . ($path ? '/' . $path : '')) . (
         <nav class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 text-base font-medium">
             <a href="{{ route('home') }}#excursions" @click="open = false" class="rounded-lg px-2 py-2.5 hover:bg-sand-dark">{{ __('Excursions') }}</a>
             <a href="{{ route('home') }}#why-us" @click="open = false" class="rounded-lg px-2 py-2.5 hover:bg-sand-dark">{{ __('Why us') }}</a>
+            <a href="{{ route('contact') }}" @click="open = false" class="rounded-lg px-2 py-2.5 hover:bg-sand-dark">{{ __('Contact') }}</a>
             <a href="{{ route('home') }}#book" @click="open = false"
                 class="mt-2 rounded-lg bg-terracotta px-4 py-3 text-center font-semibold text-white">{{ __('Book now') }}</a>
         </nav>
