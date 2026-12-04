@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreBookingRequest;
+use App\Mail\BookingReceived;
 use App\Models\Booking;
 use App\Models\Excursion;
+use Illuminate\Support\Facades\Mail;
 
 class BookingController extends Controller
 {
@@ -15,7 +17,17 @@ class BookingController extends Controller
         $booking = $excursion->bookings()->create(
             $request->safe()->except('website') + ['locale' => app()->getLocale()]
         );
+        $recipients = config('atlas.contact_emails');
 
+        if (! empty($recipients)) {
+            try {
+                Mail::to($recipients)->send(new BookingReceived($booking->load('excursion')));
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        } else {
+            report(new \RuntimeException('No contact email is configured.'));
+        }
         return redirect()->route('bookings.confirmation', $booking->reference);
     }
 

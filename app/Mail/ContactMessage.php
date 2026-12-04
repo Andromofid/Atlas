@@ -21,6 +21,6 @@ class ContactMessage extends Mailable
 
     public function content(): Content
     {
-        return new Content(text: 'emails.contact');
+        return new Content(view: 'emails.contact');
     }
 }
