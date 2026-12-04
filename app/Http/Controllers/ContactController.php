@@ -24,7 +24,6 @@ class ContactController extends Controller
             Mail::to(config('atlas.contact_email2'))->send(new ContactMessage($data));
         } catch (\Throwable $e) {
             report($e);
-            dd($e);
             return back()->withInput()->with('contact_error', true);
         }
 
