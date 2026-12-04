@@ -21,9 +21,23 @@ Route::prefix('{locale}')->where(['locale' => 'en|fr'])->group(function () {
         ->middleware('throttle:10,1')
         ->name('bookings.store');
     Route::get('/booking/{booking:reference}', [BookingController::class, 'confirmation'])->name('bookings.confirmation');
+});
 
-    Route::prefix('/admin')->name('temp.')->group(function () {
-        Route::get('/excursions/create', [TempExcursionController::class, 'create'])->name('excursions.create');
-        Route::post('/excursions', [TempExcursionController::class, 'store'])->name('excursions.store');
+//  admin routes
+use App\Http\Controllers\Admin\AuthController as AdminAuthController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+
+Route::prefix('admin')->name('admin.')->group(function () {
+
+    Route::middleware('guest')->group(function () {
+        Route::get('login', [AdminAuthController::class, 'create'])->name('login');
+        Route::post('login', [AdminAuthController::class, 'store'])->middleware('throttle:5,1')->name('login.store');
+    });
+
+    Route::middleware(['auth', 'admin'])->group(function () {
+        Route::post('logout', [AdminAuthController::class, 'destroy'])->name('logout');
+        Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+        // Next steps: bookings and excursions resources go here
     });
 });
