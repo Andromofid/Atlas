@@ -25,6 +25,7 @@ Route::prefix('{locale}')->where(['locale' => 'en|fr'])->group(function () {
 
 //  admin routes
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
+use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -37,7 +38,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware(['auth', 'admin'])->group(function () {
         Route::post('logout', [AdminAuthController::class, 'destroy'])->name('logout');
         Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
-
+        Route::resource('bookings', AdminBookingController::class)->only(['index', 'show', 'update']);
         // Next steps: bookings and excursions resources go here
     });
 });
