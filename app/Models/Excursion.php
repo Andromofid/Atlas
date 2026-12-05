@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Support\Facades\Storage;
 
 class Excursion extends Model
 {
@@ -44,5 +46,13 @@ class Excursion extends Model
     {
         $locale ??= app()->getLocale();
         return $this->description[$locale] ?? $this->description['en'] ?? '';
+    }
+
+
+    protected function coverUrl(): Attribute
+    {
+        return Attribute::get(fn() => $this->cover_image
+            ? Storage::disk(config('atlas.image_disk'))->url($this->cover_image)
+            : null);
     }
 }

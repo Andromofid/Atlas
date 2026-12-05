@@ -10,4 +10,5 @@ return [
         'trim',
         explode(',', env('ATLAS_CONTACT_EMAILS', env('ATLAS_CONTACT_EMAIL', '')))
     ))),
+    'image_disk' => env('ATLAS_IMAGE_DISK', 'public'),
 ];

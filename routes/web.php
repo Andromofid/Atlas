@@ -27,6 +27,7 @@ Route::prefix('{locale}')->where(['locale' => 'en|fr'])->group(function () {
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\ExcursionController as AdminExcursionController;
 
 Route::prefix('admin')->name('admin.')->group(function () {
 
@@ -39,6 +40,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('logout', [AdminAuthController::class, 'destroy'])->name('logout');
         Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
         Route::resource('bookings', AdminBookingController::class)->only(['index', 'show', 'update']);
+
+        Route::resource('excursions', AdminExcursionController::class)->except('show');
+        Route::patch('excursions/{excursion}/toggle', [AdminExcursionController::class, 'toggle'])->name('excursions.toggle');
         // Next steps: bookings and excursions resources go here
     });
 });
