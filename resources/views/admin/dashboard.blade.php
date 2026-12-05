@@ -74,7 +74,7 @@ $greeting = $hour < 12 ? 'Good morning' : ($hour < 18 ? 'Good afternoon' : 'Good
     </div>
 
     {{-- ========== Needs attention + Next trips ========== --}}
-    <div class="mt-8 grid gap-6 lg:grid-cols-3">
+    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
 
         {{-- Pending requests --}}
         <section class="lg:col-span-2">
@@ -147,7 +147,7 @@ $greeting = $hour < 12 ? 'Good morning' : ($hour < 18 ? 'Good afternoon' : 'Good
                         <span class="mt-0.5 text-[10px] font-semibold uppercase tracking-wide text-saffron">{{ $trip->service_date->format('M') }}</span>
                     </div>
                     <div class="min-w-0">
-                        <p class="truncate font-semibold">{{ $trip->excursion->title('en') }}</p>
+                        <p class="line-clamp-2 font-semibold">{{ $trip->excursion->title('en') }}</p>
                         <p class="truncate text-sm text-ink-soft">{{ $trip->customer_name }} · {{ $trip->passengers }} pax</p>
                         <p class="text-xs font-semibold text-terracotta-dark">{{ $dayLabel($trip->service_date) }}</p>
                     </div>
