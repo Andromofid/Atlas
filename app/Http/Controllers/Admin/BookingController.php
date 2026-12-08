@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\BookingStatusChanged;
 use App\Models\Booking;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 
 class BookingController extends Controller
@@ -60,12 +62,45 @@ class BookingController extends Controller
     public function update(Request $request, Booking $booking)
     {
         $data = $request->validate([
-            'status'      => ['sometimes', Rule::in(self::STATUSES)],
-            'admin_notes' => ['sometimes', 'nullable', 'string', 'max:2000'],
+            'status'           => ['sometimes', Rule::in(self::STATUSES)],
+            'admin_notes'      => ['sometimes', 'nullable', 'string', 'max:2000'],
+            'customer_message' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        $booking->update($data);
+        $previous = $booking->status;
 
-        return back()->with('status', 'Booking ' . $booking->reference . ' updated.');
+        $booking->update(collect($data)->only(['status', 'admin_notes'])->all());
+
+        $message = 'Booking ' . $booking->reference . ' updated.';
+
+        // Email the customer only when the status really changed to confirmed/cancelled
+        if (
+            isset($data['status'])
+            && $data['status'] !== $previous
+            && in_array($data['status'], ['confirmed', 'cancelled'], true)
+        ) {
+
+            if ($this->notifyCustomer($booking, $data['status'], $data['customer_message'] ?? null)) {
+                return back()->with('status', $message . ' Email sent to the customer.');
+            }
+
+            return back()->with('error', $message . ' But the email to the customer could not be sent. Please contact them on WhatsApp.');
+        }
+
+        return back()->with('status', $message);
+    }
+
+    private function notifyCustomer(Booking $booking, string $status, ?string $note): bool
+    {
+        try {
+            Mail::to($booking->customer_email)
+                ->send(new BookingStatusChanged($booking->load('excursion'), $status, $note));
+
+            return true;
+        } catch (\Throwable $e) {
+            report($e);
+
+            return false;
+        }
     }
 }

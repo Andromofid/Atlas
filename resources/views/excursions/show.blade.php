@@ -176,9 +176,9 @@
 
                     {{-- WhatsApp --}}
                     <div>
-                        <label for="customer_phone" class="mb-1 block text-xs font-semibold text-ink-soft">{{ __('WhatsApp number (with country code)') }}</label>
-                        <input id="customer_phone" name="customer_phone" type="tel" required maxlength="30" placeholder="+44 7700 900000"
-                            value="{{ old('customer_phone') }}" autocomplete="tel"
+                        <label for="customer_phone" class="mb-1 block text-xs font-semibold text-ink-soft">{{ __('WhatsApp number') }}</label>
+                        <input id="customer_phone" name="customer_phone" type="tel" required maxlength="30"
+                            inputmode="tel" autocomplete="tel" value="{{ old('customer_phone') }}"
                             class="w-full rounded-lg border bg-white px-3 py-2.5 text-sm focus:border-terracotta focus:ring-2 focus:ring-terracotta/30 focus:outline-none {{ $errors->has('customer_phone') ? 'border-terracotta' : 'border-sand-dark' }}">
                         @error('customer_phone')<p class="mt-1 text-xs text-terracotta-dark">{{ $message }}</p>@enderror
                     </div>
