@@ -205,7 +205,7 @@
                         <p class="text-sm text-ink-soft">{{ __('We will confirm the price with you on WhatsApp.') }}</p>
                         @endif
                     </div>
-
+                    @include('partials.consent')
                     <button type="submit"
                         class="w-full rounded-lg bg-terracotta px-4 py-3 font-semibold text-white transition hover:bg-terracotta-dark">
                         {{ __('Request booking') }}

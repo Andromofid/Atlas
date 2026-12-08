@@ -40,6 +40,7 @@ class StoreBookingRequest extends FormRequest
             'passengers'      => ['required', 'integer', 'between:1,15'],
             'pickup_location' => ['required', 'string', 'max:150'],
             'notes'           => ['nullable', 'string', 'max:1000'],
+            'consent'         => ['accepted'],
             'website'         => ['prohibited'],
         ];
     }
@@ -49,6 +50,7 @@ class StoreBookingRequest extends FormRequest
         return [
             'customer_phone.required' => 'Please enter a valid WhatsApp number.',
             'customer_phone.regex'    => 'Please enter a valid WhatsApp number.',
+            'consent.accepted' => __('Please accept the terms and the privacy policy to continue.'),
         ];
     }
 }

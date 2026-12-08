@@ -15,7 +15,7 @@ class BookingController extends Controller
         abort_unless($excursion->is_active, 404);
 
         $booking = $excursion->bookings()->create(
-            $request->safe()->except('website') + ['locale' => app()->getLocale()]
+            $request->safe()->except(['website', 'consent'])+ ['locale' => app()->getLocale()]
         );
         $recipients = config('atlas.contact_emails');
 

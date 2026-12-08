@@ -90,5 +90,10 @@
     "Your message": "Votre message",
     "Send message": "Envoyer le message",
     "Thank you! Your message has been sent. We will reply soon.": "Merci ! Votre message a bien été envoyé. Nous vous répondrons bientôt.",
-    "Sorry, your message could not be sent. Please try again or write to us on WhatsApp.": "Désolé, votre message n'a pas pu être envoyé. Veuillez réessayer ou nous écrire sur WhatsApp."
+    "Sorry, your message could not be sent. Please try again or write to us on WhatsApp.": "Désolé, votre message n'a pas pu être envoyé. Veuillez réessayer ou nous écrire sur WhatsApp.",
+    "Terms & Conditions": "Conditions générales",
+    "Privacy Policy": "Politique de confidentialité",
+    "Last updated": "Dernière mise à jour",
+    "I accept the terms and the privacy, and I agree that my data is used to handle my request.": "J'accepte les terms et la privacy, et j'accepte que mes données soient utilisées pour traiter ma demande.",
+    "Please accept the terms and the privacy policy to continue.": "Veuillez accepter les conditions et la politique de confidentialité pour continuer."
 }
