@@ -7,7 +7,14 @@ $wa = 'https://wa.me/' . config('atlas.whatsapp');
 
         {{-- Brand --}}
         <div>
-            <a href="{{ route('home') }}" class="font-display text-3xl font-bold text-white">Atlas</a>
+            <a href="{{ route('home') }}" class="font-display text-3xl font-bold text-white">
+                <img
+                    src="{{ asset('images/logoadminlogin.svg') }}"
+                    alt="Nuvora Travel - Marrakech Day Trips & Airport Transfers"
+                    width="592"
+                    height="157"
+                    class="h-10 w-auto md:h-12">
+            </a>
             <p class="mt-3 max-w-xs text-sm text-sand/70">
                 {{ __('Private excursions from Marrakech to the Atlas Mountains, the Ourika Valley and the Agafay Desert.') }}
             </p>
@@ -46,7 +53,7 @@ $wa = 'https://wa.me/' . config('atlas.whatsapp');
     {{-- Bottom bar --}}
     <div class="border-t border-white/10">
         <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-sand/60 sm:flex-row sm:items-center sm:justify-between">
-            <p>© {{ date('Y') }} Atlas. {{ __('All rights reserved.') }}</p>
+            <p>© {{ date('Y') }} NUVOR TRAVEL. {{ __('All rights reserved.') }}</p>
             <ul class="flex gap-5">
                 @if (Route::has('terms'))<li><a href="{{ route('terms') }}" class="hover:text-white">{{ __('Terms') }}</a></li>@endif
                 @if (Route::has('privacy'))<li><a href="{{ route('privacy') }}" class="hover:text-white">{{ __('Privacy') }}</a></li>@endif

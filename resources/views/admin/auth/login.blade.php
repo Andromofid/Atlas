@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#2B1D14">
     <title>Admin login | Atlas</title>
@@ -33,7 +34,15 @@ $inputBase = 'w-full rounded-xl border bg-white py-3 pl-11 text-base shadow-sm t
                 <rect width="100%" height="100%" fill="url(#zellige-m)" />
             </svg>
             <div class="relative flex h-full items-end px-6 pb-10">
-                <span class="font-display text-3xl font-bold text-white">Atlas
+                <span class="font-display text-3xl font-bold text-white">
+                    <a href="{{ url('/') }}" class="inline-block">
+                        <img
+                            src="{{ asset('images/logoadminlogin.svg') }}"
+                            alt="Nuvora Travel - Marrakech Day Trips & Airport Transfers"
+                            width="592"
+                            height="157"
+                            class="h-10 w-auto md:h-12">
+                    </a>
                     <span class="font-sans text-sm font-medium text-saffron">Admin</span>
                 </span>
             </div>
@@ -54,7 +63,15 @@ $inputBase = 'w-full rounded-xl border bg-white py-3 pl-11 text-base shadow-sm t
             </svg>
 
             <div class="relative flex h-full flex-col justify-between p-12 text-white xl:p-16">
-                <span class="font-display text-3xl font-bold">Atlas
+                <span class="font-display text-3xl font-bold">
+                    <a href="{{ url('/') }}" class="inline-block">
+                        <img
+                            src="{{ asset('images/logoadminlogin.svg') }}"
+                            alt="Nuvora Travel - Marrakech Day Trips & Airport Transfers"
+                            width="592"
+                            height="157"
+                            class="h-10 w-auto md:h-12">
+                    </a>
                     <span class="font-sans text-sm font-medium text-saffron">Admin</span>
                 </span>
 

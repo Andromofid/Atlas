@@ -11,10 +11,10 @@
         {{-- Left: text --}}
         <div class="text-white">
             <h1 class="text-3xl font-bold leading-tight sm:text-5xl">
-                {{ __('Discover the Atlas, the desert, the valleys around Marrakech') }}
+                {{ __('Marrakech Day Trips to the Atlas, Desert & Valleys') }}
             </h1>
             <p class="mt-2 max-w-lg text-base text-white/90 sm:mt-4 sm:text-lg">
-                {{ __('Private day trips with local drivers.') }}
+                {{ __('We Don\'t Sell Trips. We Sell a Lifestyle.') }}
             </p>
 
             {{-- Badges: hidden on phones to keep the form above the fold --}}

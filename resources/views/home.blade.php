@@ -125,7 +125,7 @@
 <section class="bg-terracotta">
     <div class="mx-auto max-w-4xl px-4 py-14 text-center text-white sm:py-16">
         <h2 class="text-3xl font-bold sm:text-4xl">{{ __('Ready to explore beyond Marrakech?') }}</h2>
-        <p class="mx-auto mt-3 max-w-xl text-white/90">{{ __('Book your private day trip with Atlas today.') }}</p>
+        <p class="mx-auto mt-3 max-w-xl text-white/90">{{ __('Book your private day trip with Nuvora Travel today.') }}</p>
         <a href="#hero"
             class="mt-7 inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-terracotta-dark transition hover:bg-sand">
             {{ __('Book your excursion') }}
