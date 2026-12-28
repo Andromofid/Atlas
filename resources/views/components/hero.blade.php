@@ -11,10 +11,10 @@
         {{-- Left: text --}}
         <div class="text-white">
             <h1 class="text-3xl font-bold leading-tight sm:text-5xl">
-                {{ __('Marrakech Day Trips to the Atlas, Desert & Valleys') }}
+                {{ __('Private Day Trips from Marrakech') }}
             </h1>
             <p class="mt-2 max-w-lg text-base text-white/90 sm:mt-4 sm:text-lg">
-                {{ __('We Don\'t Sell Trips. We Sell a Lifestyle.') }}
+                {{ __('Explore the Ourika Valley, the Atlas Mountains and the Agafay Desert with a private driver. Pickup from your hotel or riad.') }}
             </p>
 
             {{-- Badges: hidden on phones to keep the form above the fold --}}
@@ -111,7 +111,7 @@
 
             {{-- Transfer: coming soon --}}
             <div x-show="tab === 'transfer'" x-cloak class="mt-4 py-6 text-center">
-                <h3 class="text-xl font-bold">{{ __('Airport transfers are coming soon') }}</h3>
+                <p class="text-xl font-bold">{{ __('Airport transfers are coming soon') }}</p>
                 <p class="mx-auto mt-2 max-w-xs text-sm text-ink-soft">
                     {{ __('Need a pickup from Marrakech airport now? Message us and we will arrange it.') }}
                 </p>

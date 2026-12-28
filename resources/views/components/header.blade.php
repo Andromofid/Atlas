@@ -9,10 +9,10 @@ $switch = fn (string $code) => url('/' . $code . ($path ? '/' . $path : '')) . (
     class="sticky top-0 z-40 border-b border-sand-dark bg-sand/90 backdrop-blur">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
 
-        <a href="{{ url('/') }}" class="inline-block">
+        <a href="{{ route('home') }}" class="inline-block">
             <img
                 src="{{ asset('images/logo.svg') }}"
-                alt="Nuvora Travel - Marrakech Day Trips & Airport Transfers"
+                alt="{{ __('Nuvora Travel - Marrakech Day Trips & Airport Transfers') }}"
                 width="592"
                 height="157"
                 class="h-10 w-auto md:h-12">

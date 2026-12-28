@@ -48,8 +48,17 @@ class StoreBookingRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'customer_phone.required' => 'Please enter a valid WhatsApp number.',
-            'customer_phone.regex'    => 'Please enter a valid WhatsApp number.',
+            'customer_phone.required' => __('Please enter a valid WhatsApp number.'),
+            'customer_phone.regex'    => __('Please enter a valid WhatsApp number.'),
+            '*.required' => __('This field is required.'),
+            '*.string' => __('Please enter text.'),
+            '*.max' => __('Please use at most :max characters.'),
+            '*.email' => __('Please enter a valid email address.'),
+            '*.prohibited' => __('Please leave this field empty.'),
+            '*.date' => __('Please enter a valid date.'),
+            '*.after_or_equal' => __('Please choose today or a later date.'),
+            '*.integer' => __('Please enter a whole number.'),
+            '*.between' => __('Please enter a number between :min and :max.'),
             'consent.accepted' => __('Please accept the terms and the privacy policy to continue.'),
         ];
     }

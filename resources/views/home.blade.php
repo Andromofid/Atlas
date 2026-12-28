@@ -10,7 +10,7 @@
 {{-- ========== Excursions ========== --}}
 <section id="excursions" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:py-20">
     <div class="mx-auto max-w-2xl text-center">
-        <h2 class="text-3xl font-bold sm:text-4xl">{{ __('Our excursions') }}</h2>
+        <h2 class="text-3xl font-bold sm:text-4xl">{{ __('Our Excursions from Marrakech') }}</h2>
         <p class="mt-3 text-ink-soft">{{ __('Private day trips from Marrakech to Morocco\'s most beautiful landscapes.') }}</p>
     </div>
 
@@ -71,7 +71,7 @@
 <section id="why-us" class="scroll-mt-20 bg-sand-dark/50">
     <div class="mx-auto max-w-6xl px-4 py-16 sm:py-20">
         <div class="mx-auto max-w-2xl text-center">
-            <h2 class="text-3xl font-bold sm:text-4xl">{{ __('Why book with us') }}</h2>
+            <h2 class="text-3xl font-bold sm:text-4xl">{{ __('Why Book with Nuvora Travel?') }}</h2>
             <p class="mt-3 text-ink-soft">{{ __('A simple, private and reliable way to explore the region around Marrakech.') }}</p>
         </div>
 
@@ -105,7 +105,7 @@
 {{-- ========== How it works ========== --}}
 <section id="how-it-works" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:py-20">
     <div class="mx-auto max-w-2xl text-center">
-        <h2 class="text-3xl font-bold sm:text-4xl">{{ __('How it works') }}</h2>
+        <h2 class="text-3xl font-bold sm:text-4xl">{{ __('How It Works') }}</h2>
         <p class="mt-3 text-ink-soft">{{ __('Three simple steps, no payment needed to request.') }}</p>
     </div>
 
@@ -127,7 +127,7 @@
 {{-- ========== Final call to action ========== --}}
 <section class="bg-terracotta">
     <div class="mx-auto max-w-4xl px-4 py-14 text-center text-white sm:py-16">
-        <h2 class="text-3xl font-bold sm:text-4xl">{{ __('Ready to explore beyond Marrakech?') }}</h2>
+        <h2 class="text-3xl font-bold sm:text-4xl">{{ __('Ready to Explore Beyond Marrakech?') }}</h2>
         <p class="mx-auto mt-3 max-w-xl text-white/90">{{ __('Book your private day trip with Nuvora Travel today.') }}</p>
         <a href="#hero"
             class="mt-7 inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-terracotta-dark transition hover:bg-sand">

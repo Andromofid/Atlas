@@ -1,3 +1,4 @@
+import fr from "intl-tel-input/i18n/fr";
 import intlTelInput from "intl-tel-input";
 import "intl-tel-input/build/css/intlTelInput.css";
 export default function initPhone(input) {
@@ -8,6 +9,7 @@ export default function initPhone(input) {
 
     const iti = intlTelInput(input, {
         initialCountry: region || "gb",
+        i18n: document.documentElement.lang === "fr" ? fr : {},
         separateDialCode: true,
         strictMode: true,
         loadUtils: () => import("intl-tel-input/utils"),

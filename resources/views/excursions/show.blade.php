@@ -54,7 +54,7 @@
 
             {{-- Description --}}
             <section class="mt-8">
-                <h2 class="text-2xl font-bold">{{ __('About this trip') }}</h2>
+                <h2 class="text-2xl font-bold">{{ __('About This Trip') }}</h2>
                 <div class="mt-3 space-y-3 leading-relaxed text-ink-soft">
                     {!! nl2br(e($excursion->description())) !!}
                 </div>
@@ -62,7 +62,7 @@
 
             {{-- How it works --}}
             <section class="mt-8 rounded-2xl border border-sand-dark bg-white p-5 sm:p-6">
-                <h2 class="text-xl font-bold">{{ __('How it works') }}</h2>
+                <h2 class="text-xl font-bold">{{ __('How It Works') }}</h2>
                 <ol class="mt-4 space-y-4">
                     @foreach ([
                     [__('Send your request'), __('Fill in the form. It is free and takes about a minute.')],
@@ -72,7 +72,7 @@
                     <li class="flex gap-3">
                         <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-terracotta font-display font-bold text-white">{{ $i + 1 }}</span>
                         <div>
-                            <p class="font-semibold">{{ $title }}</p>
+                            <h3 class="font-semibold">{{ $title }}</h3>
                             <p class="text-sm text-ink-soft">{{ $text }}</p>
                         </div>
                     </li>
@@ -89,7 +89,7 @@
                      price: {{ (int) $excursion->price_mad }},
                      passengers: {{ (int) old('passengers', $prefill['passengers']) }},
                      get total() { return this.model === 'per_person' ? this.price * this.passengers : this.price; },
-                     fmt(n) { return new Intl.NumberFormat('en-US').format(n); }
+                     fmt(n) { return new Intl.NumberFormat(document.documentElement.lang).format(n); }
                  }">
 
                 {{-- Price --}}
@@ -119,7 +119,7 @@
 
                     {{-- Honeypot --}}
                     <div class="hidden" aria-hidden="true">
-                        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                        <label>{{ __('Website') }} <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
                     </div>
 
                     {{-- Date + passengers --}}

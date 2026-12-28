@@ -42,7 +42,7 @@
     <p class="mt-6 text-sm text-ink-soft">{{ __('Payment is made to the driver on the day. This request is not confirmed until we reply.') }}</p>
 
     <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-        <a href="https://wa.me/{{ config('atlas.whatsapp') }}?text={{ rawurlencode('Hello, my booking reference is ' . $booking->reference) }}"
+        <a href="https://wa.me/{{ config('atlas.whatsapp') }}?text={{ rawurlencode(__('Hello, my booking reference is :reference.', ['reference' => $booking->reference])) }}"
             target="_blank" rel="noopener"
             class="rounded-lg bg-terracotta px-6 py-3 font-semibold text-white hover:bg-terracotta-dark">{{ __('Message us on WhatsApp') }}</a>
         <a href="{{ route('home') }}" class="rounded-lg border border-sand-dark bg-white px-6 py-3 font-semibold hover:bg-sand-dark">{{ __('Back to home') }}</a>

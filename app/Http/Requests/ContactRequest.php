@@ -25,4 +25,17 @@ class ContactRequest extends FormRequest
             'website' => ['prohibited'],   // honeypot
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            '*.required' => __('This field is required.'),
+            '*.string' => __('Please enter text.'),
+            '*.max' => __('Please use at most :max characters.'),
+            '*.email' => __('Please enter a valid email address.'),
+            '*.prohibited' => __('Please leave this field empty.'),
+            '*.min' => __('Please use at least :min characters.'),
+            '*.regex' => __('Please enter a valid phone number.'),
+        ];
+    }
 }

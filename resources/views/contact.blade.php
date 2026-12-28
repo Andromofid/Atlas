@@ -12,7 +12,7 @@ $wa = 'https://wa.me/' . config('atlas.whatsapp');
 
 <div class="mx-auto max-w-6xl px-4 py-10 sm:py-16">
     <div class="mx-auto max-w-2xl text-center">
-        <h1 class="text-3xl font-bold sm:text-4xl">{{ __('Contact us') }}</h1>
+        <h1 class="text-3xl font-bold sm:text-4xl">{{ __('Contact Nuvora Travel') }}</h1>
         <p class="mt-3 text-ink-soft">{{ __('Questions about an excursion? Send us a message and we will reply as soon as possible.') }}</p>
     </div>
 
@@ -34,7 +34,7 @@ $wa = 'https://wa.me/' . config('atlas.whatsapp');
 
             <div class="rounded-2xl border border-sand-dark bg-white p-5 shadow-sm">
                 <p class="text-xs font-semibold uppercase tracking-wide text-terracotta">{{ __('Location') }}</p>
-                <p class="mt-1 text-lg font-bold">Marrakech, Morocco</p>
+                <p class="mt-1 text-lg font-bold">{{ __('Marrakech, Morocco') }}</p>
             </div>
         </aside>
 
@@ -59,7 +59,7 @@ $wa = 'https://wa.me/' . config('atlas.whatsapp');
 
                     {{-- Honeypot --}}
                     <div class="hidden" aria-hidden="true">
-                        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                        <label>{{ __('Website') }} <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
                     </div>
 
                     <div class="grid gap-4 sm:grid-cols-2">
