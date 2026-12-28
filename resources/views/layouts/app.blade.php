@@ -24,6 +24,7 @@
                 }
             }
         @endphp
+        @include('partials.open-graph')
         <link rel="canonical" href="{{ $localizedUrls[app()->getLocale()] }}">
         @if ($complete)
             @foreach ($localizedUrls as $language => $url)

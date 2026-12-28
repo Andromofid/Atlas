@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ExcursionRequest;
 use App\Models\Excursion;
+use App\Support\SocialImage;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -29,7 +30,7 @@ class ExcursionController extends Controller
         $data = $this->payload($request);
 
         if ($request->hasFile('image')) {
-            $data['cover_image'] = $request->file('image')->store('excursions', $this->disk());
+            $data['cover_image'] = $this->storeCover($request);
         }
 
         $excursion = Excursion::create($data);
@@ -49,14 +50,16 @@ class ExcursionController extends Controller
         $data = $this->payload($request, $excursion);
 
         if ($request->hasFile('image')) {
-            $this->deleteImage($excursion);
-            $data['cover_image'] = $request->file('image')->store('excursions', $this->disk());
+            $data['cover_image'] = $this->storeCover($request);
         } elseif ($request->boolean('remove_image')) {
-            $this->deleteImage($excursion);
             $data['cover_image'] = null;
         }
 
+        $oldCover = $excursion->cover_image;
         $excursion->update($data);
+        if ($oldCover && $excursion->wasChanged('cover_image')) {
+            $this->deleteImage($oldCover);
+        }
 
         return redirect()->route('admin.excursions.edit', $excursion)->with('status', 'Excursion saved.');
     }
@@ -74,7 +77,7 @@ class ExcursionController extends Controller
             return back()->with('error', 'This excursion has bookings, so it cannot be deleted. Hide it instead.');
         }
 
-        $this->deleteImage($excursion);
+        $this->deleteImage($excursion->cover_image);
         $excursion->delete();
 
         return redirect()->route('admin.excursions.index')->with('status', 'Excursion deleted.');
@@ -119,10 +122,26 @@ class ExcursionController extends Controller
         return config('atlas.image_disk');
     }
 
-    private function deleteImage(Excursion $excursion): void
+    private function storeCover(ExcursionRequest $request): string
     {
-        if ($excursion->cover_image) {
-            Storage::disk($this->disk())->delete($excursion->cover_image);
+        $cover = $request->file('image')->store('excursions', $this->disk());
+        if (! $cover) {
+            throw new \RuntimeException('Could not store the excursion cover.');
+        }
+        try {
+            SocialImage::generate($cover);
+        } catch (\Throwable $error) {
+            report($error);
+        }
+
+        return $cover;
+    }
+
+    private function deleteImage(?string $cover): void
+    {
+        if ($cover) {
+            SocialImage::remove($cover);
+            Storage::disk($this->disk())->delete($cover);
         }
     }
 }

@@ -117,10 +117,12 @@ class CanonicalUrlTest extends TestCase
                 $response = $this->get("/$locale/$path")->assertStatus($status);
                 $this->assertSame([], $this->canonicalLinks($response->getContent()));
                 $this->assertAlternates($response->getContent(), []);
+                $response->assertDontSee('property="og:', false);
             }
         }
         foreach ([$this->get('/admin/login')->assertOk(), $this->get('/')->assertRedirect(), $this->post('/fr/contact', [])->assertRedirect()] as $response) {
             $this->assertAlternates($response->getContent(), []);
+            $response->assertDontSee('property="og:', false);
             $response->assertDontSee('rel="canonical"', false);
         }
     }
