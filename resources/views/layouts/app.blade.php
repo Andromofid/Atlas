@@ -9,13 +9,28 @@
     <meta name="description" content="@yield('description', 'Private day trips from Marrakech: Ourika Valley, Imlil and the Agafay Desert.')">
     @if (request()->routeIs('home', 'contact', 'excursions.show'))
         @php
-            $parameters = ['locale' => app()->getLocale()];
-            if (request()->routeIs('excursions.show')) {
-                $parameters['excursion'] = request()->route('excursion')->slug;
+            $route = request()->route();
+            $trip = $route->parameter('excursion');
+            $parameters = $trip ? ['excursion' => $trip->slug] : [];
+            $origin = rtrim(config('app.url'), '/');
+            $localizedUrls = [];
+            $complete = true;
+
+            foreach (['en', 'fr'] as $locale) {
+                $path = route($route->getName(), ['locale' => $locale] + $parameters, absolute: false);
+                $localizedUrls[$locale] = $origin . $path;
+                if ($trip && ! $trip->hasTranslation($locale)) {
+                    $complete = false;
+                }
             }
-            $canonicalPath = route(request()->route()->getName(), $parameters, absolute: false);
         @endphp
-        <link rel="canonical" href="{{ rtrim(config('app.url'), '/') . $canonicalPath }}">
+        <link rel="canonical" href="{{ $localizedUrls[app()->getLocale()] }}">
+        @if ($complete)
+            @foreach ($localizedUrls as $language => $url)
+                <link rel="alternate" hreflang="{{ $language }}" href="{{ $url }}">
+            @endforeach
+            <link rel="alternate" hreflang="x-default" href="{{ $localizedUrls['en'] }}">
+        @endif
     @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>

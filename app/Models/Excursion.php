@@ -50,6 +50,12 @@ class Excursion extends Model
     }
 
 
+    public function hasTranslation(string $locale): bool
+    {
+        return $this->seoPlainText($this->title[$locale] ?? '') !== ''
+            && $this->seoPlainText($this->description[$locale] ?? '') !== '';
+    }
+
     public function seoTitle(): string
     {
         $destination = str_ireplace('Nuvora Travel', '', $this->seoPlainText($this->title()));

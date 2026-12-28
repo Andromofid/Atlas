@@ -39,6 +39,40 @@ class CanonicalUrlTest extends TestCase
         return $urls;
     }
 
+    private function assertAlternates(string $html, array $expected): void
+    {
+        $document = new DOMDocument();
+        $document->loadHTML($html, LIBXML_NOERROR | LIBXML_NOWARNING);
+        $links = (new DOMXPath($document))->query('//link[@hreflang]');
+        $this->assertCount(count($expected), $links);
+        foreach ($links as $link) {
+            $language = $link->getAttribute('hreflang');
+            $this->assertSame('head', $link->parentNode->nodeName);
+            $this->assertSame('alternate', $link->getAttribute('rel'));
+            $this->assertArrayHasKey($language, $expected);
+            $this->assertSame($expected[$language], $link->getAttribute('href'));
+            unset($expected[$language]);
+        }
+    }
+
+    public function test_incomplete_translations_keep_the_canonical_only(): void
+    {
+        $excursion = $this->excursion();
+        foreach (['title', 'description'] as $field) {
+            $original = $excursion->$field;
+            foreach ([['en' => $original['en']], ['en' => $original['en'], 'fr' => '<p>&nbsp;</p>'], ['fr' => $original['fr']]] as $incomplete) {
+                $excursion->update([$field => $incomplete]);
+                foreach (['en', 'fr'] as $locale) {
+                    $path = "/$locale/excursions/$excursion->slug";
+                    $html = $this->get($path)->assertOk()->getContent();
+                    $this->assertSame([rtrim(config('app.url'), '/').$path], $this->canonicalLinks($html));
+                    $this->assertAlternates($html, []);
+                }
+            }
+            $excursion->update([$field => $original]);
+        }
+    }
+
     public function test_public_pages_point_to_the_clean_localized_url(): void
     {
         $excursion = $this->excursion();
@@ -54,6 +88,13 @@ class CanonicalUrlTest extends TestCase
                     $this->assertSame([$origin.$path], $this->canonicalLinks($response->getContent()));
                     $clean = $this->get($origin.$path)->assertOk();
                     $this->assertSame([$origin.$path], $this->canonicalLinks($clean->getContent()));
+                    $expected = [
+                        'en' => $origin.'/en'.$suffix,
+                        'fr' => $origin.'/fr'.$suffix,
+                        'x-default' => $origin.'/en'.$suffix,
+                    ];
+                    $this->assertAlternates($response->getContent(), $expected);
+                    $this->assertAlternates($clean->getContent(), $expected);
                     if (str_starts_with($suffix, '/excursions/')) {
                         $response->assertSee('value="'.$date.'"', false)->assertSee('passengers: 3');
                     }
@@ -75,9 +116,11 @@ class CanonicalUrlTest extends TestCase
             foreach (['booking/'.$booking->reference => 200, 'excursions/test-valley' => 404, 'excursions/missing' => 404] as $path => $status) {
                 $response = $this->get("/$locale/$path")->assertStatus($status);
                 $this->assertSame([], $this->canonicalLinks($response->getContent()));
+                $this->assertAlternates($response->getContent(), []);
             }
         }
         foreach ([$this->get('/admin/login')->assertOk(), $this->get('/')->assertRedirect(), $this->post('/fr/contact', [])->assertRedirect()] as $response) {
+            $this->assertAlternates($response->getContent(), []);
             $response->assertDontSee('rel="canonical"', false);
         }
     }
