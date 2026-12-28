@@ -46,7 +46,7 @@ $fields = [
     style="display:block;margin-top:28px;background-color:#C2562B;color:#FFFFFF;font-weight:bold;font-size:17px;text-align:center;text-decoration:none;padding:16px;border-radius:10px;">
     Open WhatsApp chat
 </a>
-<a href="mailto:{{ $booking->customer_email }}?subject={{ rawurlencode('Your Atlas booking ' . $booking->reference) }}"
+<a href="mailto:{{ $booking->customer_email }}?subject={{ rawurlencode('Your booking ' . $booking->reference) }}"
     style="display:block;margin-top:12px;color:#A8431F;font-weight:bold;font-size:16px;text-align:center;text-decoration:none;padding:14px;border:2px solid #C2562B;border-radius:10px;">
     Reply by email
 </a>

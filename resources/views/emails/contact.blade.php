@@ -41,5 +41,5 @@ $wa = filled($phone) ? 'https://wa.me/' . preg_replace('/\D+/', '', $phone) : nu
 @endsection
 
 @section('footer')
-Sent from the Atlas contact form
+Sent from the Nuvora Travel contact form
 @endsection

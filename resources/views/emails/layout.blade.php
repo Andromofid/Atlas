@@ -21,7 +21,7 @@
                     {{-- Brand bar --}}
                     <tr>
                         <td style="background-color:#C2562B;padding:16px 20px;font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:bold;color:#FFFFFF;">
-                            Atlas
+                            Nuvora Travel
                         </td>
                     </tr>
 
