@@ -3,12 +3,14 @@
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\ExcursionController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\TempExcursionController;
 use App\Http\Controllers\ContactController;
 
 Route::redirect('/', '/en');
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 Route::prefix('{locale}')->where(['locale' => 'en|fr'])->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');

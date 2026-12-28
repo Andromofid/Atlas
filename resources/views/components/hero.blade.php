@@ -3,7 +3,7 @@
 <section id="hero" class="relative isolate overflow-hidden bg-ink"
     style="background-image:
                 linear-gradient(90deg, rgba(43,29,20,.78) 0%, rgba(43,29,20,.40) 60%, rgba(43,29,20,.25) 100%),
-                url('{{ asset('images/hero.png') }}');
+                url('{{ asset('images/hero.jpg') }}');
               background-size: cover; background-position: center;">
 
     <div class="mx-auto grid max-w-6xl items-center gap-5 px-4 py-6 sm:gap-10 sm:py-20 lg:grid-cols-2 lg:py-28">
