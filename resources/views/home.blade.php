@@ -1,5 +1,8 @@
 @extends('layouts.app')
 
+@section('title', __('Private Day Trips from Marrakech'))
+@section('description', __('Discover Ourika Valley, the Atlas Mountains and Agafay Desert with a private driver. Enjoy hotel pickup and pay on the day.'))
+
 @section('content')
 
 <x-hero :excursions="$excursions" />

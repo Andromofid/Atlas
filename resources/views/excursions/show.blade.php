@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', $excursion->title())
-@section('description', \Illuminate\Support\Str::limit(strip_tags($excursion->description()), 150))
+@section('title', $excursion->seoTitle())
+@section('description', $excursion->seoDescription())
 
 @section('content')
 <div class="mx-auto max-w-6xl px-4 py-8 sm:py-12">
