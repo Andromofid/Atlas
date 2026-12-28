@@ -24,6 +24,7 @@
                 }
             }
         @endphp
+        <meta name="robots" content="{{ ! $trip || $trip->hasTranslation(app()->getLocale()) ? 'index, follow, max-image-preview:large' : 'noindex, follow' }}">
         @include('partials.open-graph')
         <link rel="canonical" href="{{ $localizedUrls[app()->getLocale()] }}">
         @if ($complete)
@@ -32,6 +33,8 @@
             @endforeach
             <link rel="alternate" hreflang="x-default" href="{{ $localizedUrls['en'] }}">
         @endif
+    @elseif (request()->routeIs('bookings.confirmation'))
+        <meta name="robots" content="noindex, nofollow">
     @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
