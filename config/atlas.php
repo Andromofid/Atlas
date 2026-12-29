@@ -11,4 +11,6 @@ return [
         explode(',', env('ATLAS_CONTACT_EMAILS', env('ATLAS_CONTACT_EMAIL', '')))
     ))),
     'image_disk' => env('ATLAS_IMAGE_DISK', 'public'),
+    // Key by excursion ID after confirming both the integer price_mad and pricing_model.
+    'verified_prices' => [],
 ];

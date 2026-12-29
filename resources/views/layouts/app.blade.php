@@ -24,8 +24,15 @@
                 }
             }
         @endphp
-        <meta name="robots" content="{{ ! $trip || $trip->hasTranslation(app()->getLocale()) ? 'index, follow, max-image-preview:large' : 'noindex, follow' }}">
+        @php
+            $indexable = ! $trip || $trip->hasTranslation(app()->getLocale());
+            $coverUrl = \App\Support\SocialImage::url($trip?->cover_image);
+        @endphp
+        <meta name="robots" content="{{ $indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow' }}">
         @include('partials.open-graph')
+        @if ($indexable)
+            @include('partials.structured-data')
+        @endif
         <link rel="canonical" href="{{ $localizedUrls[app()->getLocale()] }}">
         @if ($complete)
             @foreach ($localizedUrls as $language => $url)

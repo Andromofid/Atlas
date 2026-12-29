@@ -98,6 +98,11 @@ class Excursion extends Model
             : $description;
     }
 
+    public function plainDescription(): string
+    {
+        return $this->seoPlainText($this->description());
+    }
+
     private function seoPlainText(string $value): string
     {
         $value = preg_replace('~<(script|style)\b[^>]*>.*?</\1\s*>~isu', '', $value);

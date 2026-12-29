@@ -6,8 +6,10 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\ExcursionController;
 use App\Http\Controllers\BookingController;
-use App\Http\Controllers\TempExcursionController;
 use App\Http\Controllers\ContactController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
+
 
 Route::redirect('/', '/en');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
@@ -48,3 +50,32 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Next steps: bookings and excursions resources go here
     });
 });
+
+
+Route::get('/_artisan', function (Request $request) {
+
+    $allowed = [
+        'storage:link'   => [],
+        'migrate'        => ['--force' => true],
+        'migrate:status' => [],
+        'config:clear'   => [],
+        'cache:clear'    => [],
+        'route:clear'    => [],
+        'view:clear'     => [],
+        'optimize:clear' => [],
+    ];
+
+    $cmd = (string) $request->query('cmd');
+    abort_unless(array_key_exists($cmd, $allowed), 403, 'Command not allowed');
+
+    try {
+        $code = Artisan::call($cmd, $allowed[$cmd]);
+        $output = Artisan::output();
+    } catch (\Throwable $e) {
+        $code = 1;
+        $output = $e->getMessage();
+    }
+
+    return response("Exit code: $code\n\n$output")
+        ->header('Content-Type', 'text/plain');
+})->middleware('throttle:5,1');

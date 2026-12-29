@@ -1,6 +1,5 @@
 @php
     $locales = ['en' => 'en_GB', 'fr' => 'fr_FR'];
-    $coverUrl = \App\Support\SocialImage::url($trip?->cover_image);
 @endphp
 <meta property="og:title" content="@yield('title')">
 <meta property="og:description" content="@yield('description')">
