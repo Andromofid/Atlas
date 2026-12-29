@@ -22,7 +22,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer('components.footer', function ($view) {
-            $view->with('footerExcursions', Excursion::where('is_active', true)->get());
+            $excursions = $view->getData()['excursions'] ?? Excursion::where('is_active', true)->get(['id', 'slug', 'title']);
+            $view->with('footerExcursions', $excursions);
         });
     }
 }

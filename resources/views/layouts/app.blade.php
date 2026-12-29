@@ -51,7 +51,7 @@
 
     <main class="flex-1">@yield('content')</main>
 
-    <x-footer />
+    <x-footer :excursions="$excursions ?? null" />
 
     {{-- Alpine.js for interactivity --}}
 

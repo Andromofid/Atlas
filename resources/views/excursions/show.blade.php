@@ -36,8 +36,9 @@
             {{-- Cover --}}
             <div class="mt-6 aspect-[16/10] overflow-hidden rounded-2xl bg-sand-dark">
                 @if ($excursion->cover_image)
-                <img src="{{ asset('storage/' . $excursion->cover_image) }}" alt="{{ $excursion->title() }}"
-                    class="h-full w-full object-cover">
+                <x-cover-image :excursion="$excursion"
+                    sizes="(min-width: 1152px) 733px, (min-width: 1024px) calc((100vw - 52px) * 2 / 3), calc(100vw - 32px)"
+                    class="h-full w-full object-cover" />
                 @else
                 <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-sand-dark to-saffron/30 text-terracotta/40">
                     <svg class="h-20 w-20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
@@ -178,6 +179,7 @@
                     <div>
                         <label for="customer_phone" class="mb-1 block text-xs font-semibold text-ink-soft">{{ __('WhatsApp number') }}</label>
                         <input id="customer_phone" name="customer_phone" type="tel" required maxlength="30"
+                            data-format-hint="{{ __('WhatsApp number (with country code)') }}"
                             inputmode="tel" autocomplete="tel" value="{{ old('customer_phone') }}"
                             class="w-full rounded-lg border bg-white px-3 py-2.5 text-sm focus:border-terracotta focus:ring-2 focus:ring-terracotta/30 focus:outline-none {{ $errors->has('customer_phone') ? 'border-terracotta' : 'border-sand-dark' }}">
                         @error('customer_phone')<p class="mt-1 text-xs text-terracotta-dark">{{ $message }}</p>@enderror

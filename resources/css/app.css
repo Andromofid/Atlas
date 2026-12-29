@@ -4,9 +4,25 @@
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/playfair-display";
+@font-face {
+    font-family: "Inter Variable";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+}
 
+@font-face {
+    font-family: "Playfair Display Variable";
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url("@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2") format("woff2");
+}
+
+[x-cloak] {
+    display: none !important;
+}
 
 .iti {
     width: 100%;

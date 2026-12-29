@@ -56,6 +56,11 @@ class OpenGraphTest extends TestCase
         $upload = fn () => UploadedFile::fake()->image('cover.png', 720, 800);
         $this->post('/admin/excursions', $fields + ['image' => $upload()])->assertSessionHasNoErrors();
         $trip = Excursion::sole();
+        $card = $this->get('/fr')->assertOk();
+        $card->assertSee('480.webp 480w', false)->assertSee('720.webp 720w', false);
+        $coverDirectory = 'responsive/'.hash('sha256', $trip->cover_image);
+        $webp = getimagesizefromstring($disk->get("$coverDirectory/480.webp"));
+        $this->assertSame([480, 533, 'image/webp'], [$webp[0], $webp[1], $webp['mime']]);
         $first = SocialImage::url($trip->cover_image);
         $this->assertNotNull($first);
         $preview = $disk->files('social')[0];
@@ -82,6 +87,7 @@ class OpenGraphTest extends TestCase
         $this->assertNotNull(SocialImage::url($trip->cover_image));
         $this->assertNotSame($first, SocialImage::url($trip->cover_image));
         $disk->assertMissing($preview);
+        $disk->assertMissing("$coverDirectory/480.webp");
         $disk->delete($trip->cover_image);
         $trip->update(['description' => ['en' => 'Views & villages.']]);
         foreach (['en', 'fr'] as $locale) {

@@ -1,3 +1,4 @@
+@props(['excursions' => null])
 @php
 $wa = 'https://wa.me/' . config('atlas.whatsapp');
 @endphp

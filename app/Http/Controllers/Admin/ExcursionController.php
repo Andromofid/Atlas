@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ExcursionRequest;
 use App\Models\Excursion;
 use App\Support\SocialImage;
+use App\Support\ResponsiveCover;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -130,6 +131,7 @@ class ExcursionController extends Controller
         }
         try {
             SocialImage::generate($cover);
+            ResponsiveCover::generate($cover);
         } catch (\Throwable $error) {
             report($error);
         }
@@ -141,6 +143,7 @@ class ExcursionController extends Controller
     {
         if ($cover) {
             SocialImage::remove($cover);
+            ResponsiveCover::remove($cover);
             Storage::disk($this->disk())->delete($cover);
         }
     }

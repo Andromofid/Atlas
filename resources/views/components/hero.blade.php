@@ -1,10 +1,13 @@
 @props(['excursions'])
 
-<section id="hero" class="relative isolate overflow-hidden bg-ink"
-    style="background-image:
-                linear-gradient(90deg, rgba(43,29,20,.78) 0%, rgba(43,29,20,.40) 60%, rgba(43,29,20,.25) 100%),
-                url('{{ asset('images/hero.jpg') }}');
-              background-size: cover; background-position: center;">
+<section id="hero" class="relative isolate overflow-hidden bg-ink">
+    <picture>
+        <source type="image/webp" srcset="{{ asset('images/hero.webp') }}">
+        <img src="{{ asset('images/hero.jpg') }}" alt="" width="1200" height="630"
+            class="absolute inset-0 -z-20 h-full w-full object-cover">
+    </picture>
+    <div aria-hidden="true" class="absolute inset-0 -z-10"
+        style="background: linear-gradient(90deg, rgba(43,29,20,.78) 0%, rgba(43,29,20,.40) 60%, rgba(43,29,20,.25) 100%)"></div>
 
     <div class="mx-auto grid max-w-6xl items-center gap-5 px-4 py-6 sm:gap-10 sm:py-20 lg:grid-cols-2 lg:py-28">
 

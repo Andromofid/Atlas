@@ -22,9 +22,9 @@
             {{-- Image --}}
             <div class="aspect-[4/3] overflow-hidden bg-sand-dark">
                 @if ($excursion->cover_image)
-                <img src="{{ asset('storage/' . $excursion->cover_image) }}"
-                    alt="{{ $excursion->title() }}" loading="lazy"
-                    class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                <x-cover-image :excursion="$excursion" loading="lazy"
+                    sizes="(min-width: 1152px) 357px, (min-width: 1024px) calc((100vw - 80px) / 3), (min-width: 640px) calc((100vw - 56px) / 2), calc(100vw - 32px)"
+                    class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                 @else
                 <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-sand-dark to-saffron/30 text-terracotta/40">
                     <svg class="h-16 w-16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
